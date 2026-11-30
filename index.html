@@ -4,80 +4,87 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07583e">
 <title>صنايعي المغربي</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f2f5f1;color:#19352a}
-header{background:#086344;color:white;text-align:center;padding:25px 12px;border-bottom:5px solid #eab308}
+body{margin:0;background:#f3f5ef;font-family:Arial;color:#19352a}
+header{background:linear-gradient(135deg,#06452f,#087650);color:white;text-align:center;padding:25px 12px;border-bottom:5px solid #eab308}
 header h1{margin:5px;font-size:27px}
-main{max-width:850px;margin:auto;padding:15px}
-.box,.card{background:white;border-radius:15px;padding:17px;margin:13px 0;box-shadow:0 3px 12px #0001}
+main{max-width:850px;margin:auto;padding:14px}
+.box,.card{background:white;border-radius:14px;padding:16px;margin:13px 0;box-shadow:0 3px 10px #0001}
 h2{color:#086344}
-button{border:0;border-radius:10px;padding:12px;background:#08734e;color:white;font-weight:bold;font-size:15px;cursor:pointer}
-.secondary{background:#e5eee8;color:#086344}
+button{border:0;border-radius:9px;padding:12px;background:#08734e;color:white;font-weight:bold;font-size:15px;cursor:pointer;margin:4px}
+.secondary{background:#e5eee8;color:#07583e}
+.gold{background:#eab308;color:#222}
 input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:15px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .hidden{display:none!important}
-.card{border-top:4px solid #08734e}
+.red{color:#b91c1c;font-weight:bold}
+.green{color:#08734e;font-weight:bold}
 .stars{color:#e99b00;font-size:22px}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions{display:flex;flex-wrap:wrap;gap:5px}
 .actions button{flex:1}
-img.work{width:90px;height:80px;object-fit:cover;border-radius:9px;margin:4px}
-@media(max-width:550px){.grid{grid-template-columns:1fr}}
+.card{border-top:4px solid #08734e}
+.photos{display:flex;gap:7px;overflow:auto}
+.photos img{width:85px;height:75px;object-fit:cover;border-radius:9px}
+footer{padding:20px 8px;text-align:center;color:#65756e}
+.footer-links{display:flex;align-items:center;justify-content:center;gap:18px}
+.admin-link{font-size:10px;color:#87918b;text-decoration:underline;cursor:pointer;padding:5px}
+.small{font-size:12px;color:#68776f}
 </style>
 </head>
 <body>
+
 <header>
 <h1>🔧 صنايعي المغربي 🇲🇦</h1>
-<p>كتقلب على صنايعي في مدينتك؟ هذا هو المكان المناسب ليك!</p>
+<p>كتقلب على صنايعي في مدينتك؟</p>
+<strong>هادا هو المكان المناسب ليك!</strong>
 </header>
 
 <main>
-<section id="welcome" class="box">
+
+<section id="home" class="box">
 <h2 style="text-align:center">مرحبا بك</h2>
-<p style="text-align:center">اختار كيفاش بغيتي تدخل للتطبيق</p>
-<button style="width:100%;margin:5px 0" onclick="show('customer')">👨 أنا زبون، كنقلب على صنايعي</button>
-<button style="width:100%;margin:5px 0" onclick="show('worker')">🧰 أنا صنايعي، بغيت نسجل</button>
+<p style="text-align:center">اختار كيفاش بغيتي تدخل</p>
+<button style="width:100%;padding:16px" onclick="show('client')">
+👤 أنا زبون
+</button>
+<button style="width:100%;padding:16px" onclick="show('artisan')">
+🧰 أنا صنايعي
+</button>
 </section>
 
-<section id="customer" class="box hidden">
+<section id="client" class="box hidden">
 <h2>البحث عن صنايعي</h2>
-<input id="citySearch" placeholder="دخل المدينة مثلا مكناس">
+<input id="citySearch" placeholder="المدينة: مكناس، فاس، تازة...">
 <select id="tradeSearch">
 <option value="">جميع الحرف</option>
-<option>سباك</option><option>كهربائي</option>
-<option>نجار</option><option>صباغ</option>
-<option>بناء</option><option>ميكانيكي</option>
-<option>حداد</option><option>مصلح أجهزة</option>
+<option>سباك</option>
+<option>كهربائي</option>
+<option>نجار</option>
+<option>صباغ</option>
+<option>بناء</option>
+<option>ميكانيكي</option>
+<option>حداد</option>
+<option>مصلح أجهزة</option>
 </select>
-<button onclick="searchWorkers()">بحث عن الصنايعية</button>
+<button onclick="searchWorkers()">🔍 بحث</button>
 <div id="results"></div>
-<button class="secondary" onclick="home()">رجوع</button>
+<button class="secondary" onclick="show('home')">رجوع</button>
 </section>
 
-<section id="worker" class="box hidden">
+<section id="artisan" class="box hidden">
 <h2>دخول الصنايعي</h2>
-<div id="workerLogin">
-<input id="loginEmail" type="email" placeholder="البريد الإلكتروني">
-<input id="loginPass" type="password" placeholder="كلمة المرور">
-<button onclick="login()">دخول</button>
-<p>ما عندكش حساب؟</p>
-<button class="secondary" onclick="show('register')">تسجيل حساب جديد</button>
-</div>
-<button class="secondary" onclick="home()">رجوع</button>
-</section>
-
-<section id="register" class="box hidden">
-<h2>تسجيل حساب جديد</h2>
-<input id="name" placeholder="الاسم الكامل">
-<input id="email" type="email" placeholder="البريد الإلكتروني">
-<input id="password" type="password" placeholder="كلمة المرور">
-<select id="role">
-<option value="worker">صنايعي</option>
-<option value="customer">زبون</option>
-</select>
-<input id="city" placeholder="المدينة">
-<select id="trade">
+<input id="workerEmail" type="email" placeholder="البريد الإلكتروني">
+<input id="workerPass" type="password" placeholder="كلمة المرور">
+<button onclick="loginWorker()">دخول</button>
+<hr>
+<h3>تسجيل صنايعي جديد</h3>
+<input id="newName" placeholder="الاسم الكامل">
+<input id="newEmail" type="email" placeholder="البريد الإلكتروني">
+<input id="newPass" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)">
+<input id="newCity" placeholder="المدينة">
+<select id="newTrade">
 <option value="">اختار الحرفة</option>
 <option>سباك</option><option>كهربائي</option>
 <option>نجار</option><option>صباغ</option>
@@ -85,43 +92,69 @@ img.work{width:90px;height:80px;object-fit:cover;border-radius:9px;margin:4px}
 <option>حداد</option><option>مصلح أجهزة</option>
 <option>أخرى</option>
 </select>
-<input id="phone" placeholder="رقم الهاتف">
-<textarea id="description" placeholder="وصف الخدمات ديالك"></textarea>
+<input id="newPhone" placeholder="رقم الهاتف">
+<textarea id="newDesc" placeholder="وصف الخدمات ديالك"></textarea>
 <label>الصورة الشخصية</label>
-<input id="avatar" type="file" accept="image/*">
-<label>صور أعمالك (حتى 3 صور)</label>
-<input id="photos" type="file" accept="image/*" multiple>
-<button style="width:100%" onclick="register()">تأكيد التسجيل</button>
-<button class="secondary" onclick="home()">رجوع</button>
+<input id="newAvatar" type="file" accept="image/*">
+<label>صور الأعمال (حتى 3 صور)</label>
+<input id="newPhotos" type="file" accept="image/*" multiple>
+<button style="width:100%" onclick="registerWorker()">تسجيل والحصول على 30 يوم مجاناً</button>
+<button class="secondary" onclick="show('home')">رجوع</button>
 </section>
 
-<section id="dashboard" class="box hidden">
-<h2>الحساب ديالي</h2>
-<div id="myInfo"></div>
+<section id="account" class="box hidden">
+<h2>حسابي كصنايعي</h2>
+<div id="accountInfo"></div>
+<button onclick="show('client')">البحث عن الصنايعية</button>
 <button class="secondary" onclick="logout()">خروج</button>
+</section>
+
+<section id="adminLogin" class="box hidden">
+<h2>دخول الإدارة</h2>
+<input id="adminEmail" type="email" placeholder="البريد الإلكتروني للإدارة">
+<input id="adminPassword" type="password" placeholder="كلمة مرور الإدارة">
+<input id="adminPin" type="password" placeholder="رمز الإدارة">
+<button onclick="adminLogin()">دخول الإدارة</button>
+<button class="secondary" onclick="show('home')">رجوع</button>
+<p class="small">الدخول مخصص لصاحب التطبيق فقط.</p>
+</section>
+
+<section id="admin" class="box hidden">
+<h2>🔐 لوحة تحكم الإدارة</h2>
+<p>ثمن الاشتراك السنوي: <b>50 درهم / 12 شهر</b></p>
+<div id="adminStats"></div>
+<div id="adminList"></div>
+<button class="secondary" onclick="adminLogout()">خروج الإدارة</button>
 </section>
 
 <section class="box">
 <h2>⭐ صنايعي مميز</h2>
 <div class="card">
 <h3>Hicham Plombier Meknès</h3>
-<p>🔧 سباك محترف - مكناس</p>
-<div class="stars">★★★★☆ 4/5</div>
-<p>📞 0614494720</p>
+<p>🔧 سباك - مكناس</p>
+<p class="stars">★★★★☆ 4/5</p>
+<p dir="ltr">0614494720</p>
 <div class="actions">
 <button onclick="location.href='tel:0614494720'">اتصال</button>
 <button onclick="window.open('https://wa.me/212614494720')">واتساب</button>
 </div>
-<small>التقييم 4/5 تجريبي، وليس تقييماً موثقاً من زبناء حقيقيين.</small>
+<p class="small">التقييم المعروض تجريبي.</p>
 </div>
 </section>
 
-<div class="box" style="text-align:center">
-<h3>التواصل مع الإدارة</h3>
+<section class="box" style="text-align:center">
+<h3>للتواصل مع الإدارة</h3>
 <strong dir="ltr">0614494720</strong>
-<p><button onclick="window.open('https://wa.me/212614494720')">تواصل عبر واتساب</button></p>
+<button onclick="window.open('https://wa.me/212614494720')">تواصل عبر واتساب</button>
+</section>
+
+<footer>
+صنايعي المغربي © 2026
+<div class="footer-links">
+<button class="secondary" onclick="window.open('https://wa.me/212614494720')">واتساب</button>
+<span class="admin-link" onclick="show('adminLogin')">إدارة التطبيق</span>
 </div>
-<p style="text-align:center">صنايعي المغربي © 2026</p>
+</footer>
 </main>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -130,133 +163,280 @@ img.work{width:90px;height:80px;object-fit:cover;border-radius:9px;margin:4px}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
 
 <script>
-// عوض هاد المعلومات بإعدادات Firebase ديالك
-const firebaseConfig = {
-apiKey:"ضع_API_KEY_هنا",
-authDomain:"ضع_AUTH_DOMAIN_هنا",
-projectId:"ضع_PROJECT_ID_هنا",
-storageBucket:"ضع_STORAGE_BUCKET_هنا",
-messagingSenderId:"ضع_SENDER_ID_هنا",
-appId:"ضع_APP_ID_هنا"
+// ضع معلومات مشروع Firebase ديالك هنا
+const firebaseConfig={
+apiKey:"YOUR_API_KEY",
+authDomain:"YOUR_PROJECT.firebaseapp.com",
+projectId:"YOUR_PROJECT_ID",
+storageBucket:"YOUR_PROJECT.appspot.com",
+messagingSenderId:"YOUR_SENDER_ID",
+appId:"YOUR_APP_ID"
 };
 
+const ADMIN_PIN="30303030";
 let auth,db,storage;
-let ready=false;
+let isAdmin=false;
+let currentUser=null;
 
 try{
 firebase.initializeApp(firebaseConfig);
 auth=firebase.auth();
 db=firebase.firestore();
 storage=firebase.storage();
-ready=true;
 }catch(e){
 console.error(e);
 }
 
 function show(id){
-document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
-document.getElementById(id).classList.remove('hidden');
+document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
 }
-function home(){show('welcome')}
 
-async function uploadFile(file,path){
+function safe(s){
+return String(s||"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+async function uploadImage(file,path){
 if(!file)return "";
 const ref=storage.ref(path);
 await ref.put(file);
 return await ref.getDownloadURL();
 }
 
-async function register(){
-if(!ready)return alert('خاصك تكمل إعدادات Firebase أولا');
+async function registerWorker(){
 try{
-const role=document.getElementById('role').value;
-const credential=await auth.createUserWithEmailAndPassword(
-email.value.trim(),password.value
-);
+const name=document.getElementById("newName").value.trim();
+const email=document.getElementById("newEmail").value.trim();
+const pass=document.getElementById("newPass").value;
+const city=document.getElementById("newCity").value.trim();
+const trade=document.getElementById("newTrade").value;
+const phone=document.getElementById("newPhone").value.trim();
+
+if(!name||!email||pass.length<6||!city||!trade||!phone){
+return alert("عمر المعلومات المطلوبة");
+}
+
+const credential=await auth.createUserWithEmailAndPassword(email,pass);
 const uid=credential.user.uid;
-let avatarURL="";
-let photosURL=[];
 
-if(avatar.files[0]){
-avatarURL=await uploadFile(avatar.files[0],"profiles/"+uid+"/avatar");
+const avatar=await uploadImage(
+document.getElementById("newAvatar").files[0],
+"profiles/"+uid+"/avatar"
+);
+
+let photos=[];
+const files=Array.from(document.getElementById("newPhotos").files).slice(0,3);
+
+for(let i=0;i<files.length;i++){
+photos.push(await uploadImage(files[i],"profiles/"+uid+"/works/"+i));
 }
-for(const f of Array.from(photos.files).slice(0,3)){
-photosURL.push(await uploadFile(f,"profiles/"+uid+"/works/"+Date.now()+f.name));
-}
-await db.collection('users').doc(uid).set({
-uid,name:name.value.trim(),email:email.value.trim(),
-role,city:city.value.trim(),
-trade:role==='worker'?trade.value:'',
-phone:phone.value.trim(),
-description:description.value.trim(),
-avatar:avatarURL,photos:photosURL,
+
+const now=Date.now();
+
+await db.collection("users").doc(uid).set({
+uid,name,email,city,trade,phone,
+description:document.getElementById("newDesc").value,
+avatar,photos,
+role:"worker",
 rating:0,reviewsCount:0,
-createdAt:firebase.firestore.FieldValue.serverTimestamp()
+createdAt:now,
+expiresAt:now+30*24*60*60*1000,
+approved:true
 });
-alert('مرحبا بك! تم إنشاء الحساب بنجاح');
-show('dashboard');
-}catch(e){alert('خطأ: '+e.message)}
+
+currentUser=credential.user;
+showAccount();
+alert("مرحبا بك! عندك 30 يوم مجاناً.");
+
+}catch(e){
+alert("وقع خطأ: "+e.message);
+}
 }
 
-async function login(){
-if(!ready)return alert('خاصك تكمل إعدادات Firebase أولا');
+async function loginWorker(){
 try{
-await auth.signInWithEmailAndPassword(loginEmail.value,loginPass.value);
-}catch(e){alert('معلومات الدخول غير صحيحة: '+e.message)}
+const result=await auth.signInWithEmailAndPassword(
+document.getElementById("workerEmail").value,
+document.getElementById("workerPass").value
+);
+currentUser=result.user;
+showAccount();
+}catch(e){
+alert("معلومات الدخول غير صحيحة");
+}
 }
 
-auth&&auth.onAuthStateChanged(async user=>{
-if(!user)return;
-const doc=await db.collection('users').doc(user.uid).get();
-if(!doc.exists)return;
+async function showAccount(){
+const doc=await db.collection("users").doc(currentUser.uid).get();
+if(!doc.exists)return alert("الحساب غير موجود");
+
 const p=doc.data();
-if(p.role==='worker'){
-show('dashboard');
-document.getElementById('myInfo').innerHTML=
-'<h3>'+safe(p.name)+'</h3><p>'+safe(p.trade)+'</p><p>'+safe(p.city)+'</p><p>'+safe(p.phone)+'</p><p>⭐ '+(p.rating||0)+'/5</p>';
-}else{
-show('customer');
-}
-});
+const days=Math.ceil((p.expiresAt-Date.now())/86400000);
+const active=p.approved&&p.expiresAt>Date.now();
 
-function safe(s){
-return String(s||'').replace(/[&<>"']/g,c=>({
-'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-}[c]));
+show("account");
+
+document.getElementById("accountInfo").innerHTML=`
+<h3>${safe(p.name)}</h3>
+<p>${safe(p.trade)} - ${safe(p.city)}</p>
+<p>⭐ ${p.rating||0}/5</p>
+${active?
+`<p class="green">اشتراكك نشط. باقي ليك ${days} يوم.</p>`:
+`<p class="red">انتهت الفترة التجريبية ديالك.</p>
+<p>تواصل مع الإدارة لتفعيل اشتراكك السنوي بثمن 50 درهم لمدة 12 شهر.</p>
+<button onclick="window.open('https://wa.me/212614494720')">تواصل مع الإدارة</button>`}
+`;
 }
 
 async function searchWorkers(){
-if(!ready)return alert('خاصك تكمل إعدادات Firebase أولا');
-const city=citySearch.value.trim();
-const trade=tradeSearch.value;
 try{
-let query=db.collection('users').where('role','==','worker');
-if(city)query=query.where('city','==',city);
-if(trade)query=query.where('trade','==',trade);
+const city=document.getElementById("citySearch").value.trim();
+const trade=document.getElementById("tradeSearch").value;
+
+let query=db.collection("users").where("role","==","worker");
+if(city)query=query.where("city","==",city);
+if(trade)query=query.where("trade","==",trade);
+
 const snap=await query.get();
-const results=document.getElementById('results');
-if(snap.empty){results.innerHTML='<p>ما لقيناش صنايعي بهاد المواصفات.</p>';return}
-results.innerHTML=snap.docs.map(doc=>{
+let html="";
+
+snap.forEach(doc=>{
 const p=doc.data();
-return `<div class="card">
-${p.avatar?`<img class="work" src="${p.avatar}">`:''}
+if(!p.approved||p.expiresAt<=Date.now())return;
+
+html+=`
+<div class="card">
+${p.avatar?`<img src="${safe(p.avatar)}" width="75">`:""}
 <h3>${safe(p.name)}</h3>
 <p>🔧 ${safe(p.trade)} | 📍 ${safe(p.city)}</p>
 <p>${safe(p.description)}</p>
-<p>📞 ${safe(p.phone)}</p>
-<div class="stars">⭐ ${p.rating||0}/5 (${p.reviewsCount||0})</div>
-${(p.photos||[]).map(src=>`<img class="work" src="${src}">`).join('')}
+<p dir="ltr">${safe(p.phone)}</p>
+<p class="stars">⭐ ${p.rating||0}/5</p>
+<div class="photos">
+${(p.photos||[]).map(src=>`<img src="${safe(src)}">`).join("")}
+</div>
 <div class="actions">
 <button onclick="location.href='tel:${safe(p.phone)}'">اتصال</button>
-<button onclick="window.open('https://wa.me/${safe(p.phone.replace(/^0/,'212'))}')">واتساب</button>
-</div></div>`;
-}).join('');
-}catch(e){alert('وقع خطأ في البحث: '+e.message)}
+<button onclick="window.open('https://wa.me/212${safe(p.phone.replace(/^0/,''))}')">واتساب</button>
+</div>
+</div>`;
+});
+
+document.getElementById("results").innerHTML=
+html||"<p>ما لقيناش صنايعي نشط بهاد المواصفات.</p>";
+
+}catch(e){
+alert("خطأ في البحث: "+e.message);
+}
+}
+
+// الإدارة: خاص البريد الإلكتروني يكون عندو role=admin
+async function adminLogin(){
+try{
+if(document.getElementById("adminPin").value!==ADMIN_PIN){
+return alert("رمز الإدارة غير صحيح");
+}
+
+const result=await auth.signInWithEmailAndPassword(
+document.getElementById("adminEmail").value,
+document.getElementById("adminPassword").value
+);
+
+const doc=await db.collection("users").doc(result.user.uid).get();
+
+if(!doc.exists||doc.data().role!=="admin"){
+await auth.signOut();
+return alert("ما عندكش صلاحية الإدارة");
+}
+
+isAdmin=true;
+show("admin");
+await loadAdmin();
+
+}catch(e){
+alert("تعذر الدخول: "+e.message);
+}
+}
+
+async function loadAdmin(){
+if(!isAdmin)return;
+
+const snap=await db.collection("users").where("role","==","worker").get();
+
+let html="",activeCount=0,expiredCount=0;
+
+snap.forEach(doc=>{
+const p=doc.data();
+const days=Math.ceil((p.expiresAt-Date.now())/86400000);
+const active=p.approved&&p.expiresAt>Date.now();
+
+if(active)activeCount++;
+else expiredCount++;
+
+html+=`
+<div class="card">
+<h3>${safe(p.name)}</h3>
+<p>${safe(p.trade)} - ${safe(p.city)}</p>
+<p dir="ltr">${safe(p.phone)}</p>
+<p class="${active?'green':'red'}">
+${active?'اشتراك نشط - باقي '+days+' يوم':'انتهى الاشتراك'}
+</p>
+<p>نهاية الاشتراك: ${new Date(p.expiresAt).toLocaleDateString('ar-MA')}</p>
+<button class="gold" onclick="renew('${doc.id}')">تفعيل 12 شهر - 50 درهم</button>
+<button style="background:#b91c1c" onclick="deleteWorker('${doc.id}')">حذف الحساب</button>
+</div>`;
+});
+
+document.getElementById("adminStats").innerHTML=`
+<p class="green">الحسابات النشطة: ${activeCount}</p>
+<p class="red">الحسابات المنتهية: ${expiredCount}</p>
+`;
+
+document.getElementById("adminList").innerHTML=html||"لا يوجد حرفيون.";
+}
+
+async function renew(id){
+if(!isAdmin)return;
+if(!confirm("واش تأكد تفعيل سنة كاملة مقابل 50 درهم؟"))return;
+
+try{
+const ref=db.collection("users").doc(id);
+const doc=await ref.get();
+const base=Math.max(Date.now(),doc.data().expiresAt||0);
+const date=new Date(base);
+date.setFullYear(date.getFullYear()+1);
+
+await ref.update({
+approved:true,
+expiresAt:date.getTime()
+});
+
+alert("تم تجديد الاشتراك لمدة 12 شهر.");
+await loadAdmin();
+
+}catch(e){
+alert(e.message);
+}
+}
+
+async function deleteWorker(id){
+if(!isAdmin||!confirm("تأكيد حذف بيانات الصنايعي؟"))return;
+await db.collection("users").doc(id).delete();
+await loadAdmin();
 }
 
 async function logout(){
 await auth.signOut();
-home();
+currentUser=null;
+show("home");
+}
+
+async function adminLogout(){
+isAdmin=false;
+await auth.signOut();
+show("home");
 }
 </script>
 </body>
