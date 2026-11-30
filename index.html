@@ -1,1144 +1,263 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#143d32">
 <title>صنايعي المغربي</title>
 <style>
-:root{
-  --green:#0b6e4f;
-  --green-dark:#074935;
-  --amber:#d97706;
-  --amber-soft:#fef3c7;
-  --ink:#1b2823;
-  --muted:#5c6f67;
-  --paper:#f4f1ea;
-  --card:#fffdf9;
-  --line:#ded7c8;
-  --red:#b91c1c;
-}
 *{box-sizing:border-box}
-body{
-  margin:0;
-  color:var(--ink);
-  background-color:var(--paper);
-  background-image:
-    linear-gradient(to right, rgba(11,110,79,0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(11,110,79,0.045) 1px, transparent 1px),
-    radial-gradient(circle at 12% 8%, rgba(217,119,6,0.08), transparent 36%),
-    radial-gradient(circle at 88% 15%, rgba(11,110,79,0.09), transparent 38%);
-  background-size:28px 28px, 28px 28px, auto, auto;
-  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
-}
-
-.hazard-strip{
-  height:9px;
-  background:repeating-linear-gradient(
-    -45deg,
-    #eab308,
-    #eab308 12px,
-    #1e293b 12px,
-    #1e293b 24px
-  );
-  border-bottom:1px solid rgba(0,0,0,0.12);
-}
-
-header{
-  background:linear-gradient(135deg,#094c38 0%,#0f6e50 65%,#145c46 100%);
-  color:#fff;
-  padding:20px 16px 24px;
-  border-bottom:4px solid #eab308;
-  box-shadow:0 8px 22px rgba(7,73,53,0.18);
-  position:relative;
-  overflow:hidden;
-}
-
-header .top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:14px;
-  max-width:920px;
-  margin:auto;
-  position:relative;
-  z-index:2;
-}
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:13px;
-}
-
-.logo-badge{
-  width:64px;
-  height:64px;
-  border-radius:16px;
-  background:#fffdf9;
-  border:2px solid #eab308;
-  display:grid;
-  place-items:center;
-  box-shadow:0 4px 12px rgba(0,0,0,0.18);
-  flex-shrink:0;
-}
-
-h1{
-  font-size:23px;
-  margin:0;
-  letter-spacing:-0.2px;
-}
-
-header p{
-  margin:4px 0 0;
-  color:#dcf5eb;
-  font-size:13px;
-}
-
-.hero-tools{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  background:rgba(255,255,255,0.1);
-  border:1px solid rgba(255,255,255,0.2);
-  padding:8px 12px;
-  border-radius:14px;
-}
-
-.wrap{
-  max-width:920px;
-  margin:18px auto;
-  padding:0 13px;
-}
-
-.workshop-banner{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-right:5px solid var(--amber);
-  border-radius:14px;
-  padding:13px 15px;
-  margin-bottom:14px;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  box-shadow:0 3px 10px rgba(27,40,35,0.04);
-}
-
-.workshop-banner p{
-  margin:0;
-  font-size:13.5px;
-  line-height:1.55;
-  color:#2b3b34;
-}
-
-.search{
-  display:flex;
-  gap:8px;
-  margin:14px 0;
-  flex-wrap:wrap;
-}
-
-.search input{
-  flex:1;
-  min-width:210px;
-}
-
-.field,input,select,textarea{
-  width:100%;
-  padding:11px 13px;
-  border:1.5px solid #cfc8b8;
-  border-radius:11px;
-  background:#fff;
-  color:var(--ink);
-  font:inherit;
-  outline:none;
-  transition:border-color 0.15s, box-shadow 0.15s;
-}
-
-.field:focus,input:focus,select:focus,textarea:focus{
-  border-color:var(--green);
-  box-shadow:0 0 0 3px rgba(11,110,79,0.12);
-}
-
-.file-box{
-  background:#faf7f0;
-  border:1.5px dashed #c8bfa9;
-  border-radius:12px;
-  padding:11px 12px;
-}
-
-.file-box label{
-  display:block;
-  font-size:13px;
-  font-weight:700;
-  color:#18352d;
-  margin-bottom:6px;
-}
-
-.preview-strip{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  margin-top:8px;
-}
-
-.preview-strip img{
-  width:64px;
-  height:64px;
-  object-fit:cover;
-  border-radius:10px;
-  border:1px solid var(--line);
-}
-
-button{
-  border:0;
-  border-radius:11px;
-  padding:11px 15px;
-  background:var(--green);
-  color:#fff;
-  font:inherit;
-  font-weight:700;
-  cursor:pointer;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:6px;
-  transition:transform 0.1s, opacity 0.15s, background 0.15s;
-}
-
-button:hover{
-  opacity:0.95;
-}
-
-button:active{
-  transform:scale(0.98);
-}
-
-button.secondary{
-  background:#e6efe9;
-  color:#084e38;
-  border:1px solid #c6ddd0;
-}
-
-button.secondary.active-cat{
-  background:var(--green);
-  color:#fff;
-  border-color:var(--green);
-}
-
-button.danger{
-  background:var(--red);
-  color:#fff;
-}
-
-button.gold{
-  background:#eab308;
-  color:#1f1905;
-}
-
-.filters{
-  display:flex;
-  gap:8px;
-  overflow:auto;
-  padding:2px 0 10px;
-}
-
-.filters button{
-  white-space:nowrap;
-  padding:9px 13px;
-  font-size:13.5px;
-}
-
-.section-title{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin:18px 0 10px;
-  padding-bottom:6px;
-  border-bottom:1.5px dashed var(--line);
-}
-
-.section-title h2{
-  font-size:18px;
-  margin:0;
-  display:flex;
-  align-items:center;
-  gap:8px;
-}
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(245px,1fr));
-  gap:13px;
-}
-
-.card{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-top:3px solid var(--green);
-  border-radius:15px;
-  padding:14px;
-  box-shadow:0 4px 12px rgba(27,40,35,0.05);
-  display:flex;
-  flex-direction:column;
-}
-
-.card-head{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  margin-bottom:6px;
-}
-
-.avatar-img{
-  width:46px;
-  height:46px;
-  border-radius:12px;
-  object-fit:cover;
-  border:1.5px solid #d5ccb8;
-  flex-shrink:0;
-}
-
-.avatar-fallback{
-  width:46px;
-  height:46px;
-  border-radius:12px;
-  background:#e6f2ec;
-  color:#085c42;
-  border:1.5px solid #c5ddd0;
-  display:grid;
-  place-items:center;
-  font-weight:800;
-  font-size:18px;
-  flex-shrink:0;
-}
-
-.card h3{
-  margin:0 0 3px;
-  font-size:16.5px;
-}
-
-.work-gallery{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:6px;
-  margin:8px 0 4px;
-}
-
-.work-thumb{
-  width:100%;
-  height:62px;
-  object-fit:cover;
-  border-radius:9px;
-  border:1px solid #dfd7c6;
-  cursor:pointer;
-}
-
-.muted{
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.5;
-}
-
-.phone-line{
-  color:#18352d;
-  font-size:13px;
-  font-weight:700;
-  margin-top:4px;
-}
-
-.phone-num{
-  direction:ltr;
-  unicode-bidi:embed;
-}
-
-.rating-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:6px;
-  margin-top:auto;
-  padding-top:8px;
-  border-top:1px dashed #e6dfd1;
-}
-
-.stars-box{
-  display:inline-flex;
-  align-items:center;
-  gap:2px;
-}
-
-.star-btn{
-  background:transparent!important;
-  border:0;
-  padding:0 1px!important;
-  font-size:17px;
-  line-height:1;
-  cursor:pointer;
-  color:#d1d5db;
-  box-shadow:none!important;
-}
-
-.star-btn.filled{
-  color:#f59e0b;
-}
-
-.rate-text{
-  font-size:12px;
-  font-weight:700;
-  color:#78350f;
-}
-
-.tag{
-  display:inline-flex;
-  align-items:center;
-  gap:5px;
-  border-radius:30px;
-  padding:3px 9px;
-  background:#e6f2ec;
-  color:#085c42;
-  border:1px solid #c8e0d4;
-  font-size:11.5px;
-  font-weight:700;
-}
-
-.status{
-  font-size:12px;
-  font-weight:700;
-  margin-top:6px;
-}
-
-.status.red{color:var(--red)}
-.status.green{color:var(--green)}
-
-.actions{
-  display:flex;
-  gap:7px;
-  flex-wrap:wrap;
-  margin-top:10px;
-}
-
-.actions button{
-  flex:1;
-  min-width:85px;
-  font-size:13px;
-  padding:9px;
-}
-
-.panel{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:16px;
-  margin:16px 0;
-  box-shadow:0 4px 12px rgba(27,40,35,0.04);
-}
-
+body{margin:0;font-family:Arial;background:#f2f5f1;color:#19352a}
+header{background:#086344;color:white;text-align:center;padding:25px 12px;border-bottom:5px solid #eab308}
+header h1{margin:5px;font-size:27px}
+main{max-width:850px;margin:auto;padding:15px}
+.box,.card{background:white;border-radius:15px;padding:17px;margin:13px 0;box-shadow:0 3px 12px #0001}
+h2{color:#086344}
+button{border:0;border-radius:10px;padding:12px;background:#08734e;color:white;font-weight:bold;font-size:15px;cursor:pointer}
+.secondary{background:#e5eee8;color:#086344}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:9px;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .hidden{display:none!important}
-
-.formgrid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-}
-
-.formgrid .full{
-  grid-column:1/-1;
-}
-
-.small{
-  font-size:12px;
-  color:var(--muted);
-}
-
-.admin-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  flex-wrap:wrap;
-}
-
-.empty{
-  text-align:center;
-  color:var(--muted);
-  padding:26px 14px;
-  background:var(--card);
-  border:1px dashed var(--line);
-  border-radius:14px;
-  grid-column:1/-1;
-}
-
-.contact{
-  margin:20px 0;
-  background:#e6f2ec;
-  border:1px solid #c5ddd0;
-  border-radius:15px;
-  padding:16px;
-  text-align:center;
-}
-
-.contact strong{
-  font-size:18px;
-  direction:ltr;
-  display:block;
-  margin:6px 0 10px;
-  color:#074935;
-}
-
-.footer{
-  text-align:center;
-  color:var(--muted);
-  font-size:12px;
-  padding:16px 8px 22px;
-}
-
-.modal{
-  position:fixed;
-  inset:0;
-  background:rgba(15,23,20,0.65);
-  display:grid;
-  place-items:center;
-  padding:15px;
-  z-index:10;
-}
-
-.modalbox{
-  width:min(420px,100%);
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:18px;
-  box-shadow:0 16px 34px rgba(0,0,0,0.22);
-}
-
-.modalbox h2{margin-top:0}
-
-.lightbox-img{
-  max-width:92vw;
-  max-height:82vh;
-  border-radius:14px;
-  border:3px solid #fff;
-  box-shadow:0 18px 40px rgba(0,0,0,0.45);
-}
-
-.ico{
-  width:18px;
-  height:18px;
-  flex-shrink:0;
-  display:inline-block;
-}
-
-@media(max-width:620px){
-  .hero-tools{display:none}
-}
-
-@media(max-width:560px){
-  .formgrid{grid-template-columns:1fr}
-  .formgrid .full{grid-column:auto}
-  .search{flex-direction:column}
-}
-
-.reviews-list{
-  margin-top:8px;
-  padding-top:6px;
-  border-top:1px dashed #ebe4d6;
-  display:flex;
-  flex-direction:column;
-  gap:4px;
-}
-.review-item{
-  background:#f8f5ee;
-  border:1px solid #e6dfd1;
-  border-radius:8px;
-  padding:5px 8px;
-  font-size:11.5px;
-  color:#2b3b34;
-  line-height:1.4;
-}
-.review-item b{
-  color:#92400e;
-}
-
+.card{border-top:4px solid #08734e}
+.stars{color:#e99b00;font-size:22px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{flex:1}
+img.work{width:90px;height:80px;object-fit:cover;border-radius:9px;margin:4px}
+@media(max-width:550px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="hazard-strip"></div>
-
 <header>
-  <div class="top">
-    <div class="brand">
-      <div class="logo-badge" aria-hidden="true">
-        <svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="24" cy="24" r="10" fill="#fef3c7" stroke="#b45309" stroke-width="2.6"/>
-          <path d="M18 19L29 29M29 19L18 29" stroke="#92400e" stroke-width="2" stroke-linecap="round"/>
-          <path d="M31 37L49 54" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M27 31L41 19L48 26L34 38Z" fill="#0b6e4f" stroke="#06422f" stroke-width="2.2" stroke-linejoin="round"/>
-          <circle cx="24" cy="24" r="2.2" fill="#0b6e4f"/>
-        </svg>
-      </div>
-      <div>
-        <h1>صنايعي المغربي</h1>
-        <p>لقّي الحرفي المناسب لخدمتك في مدينتك</p>
-      </div>
-    </div>
-
-    <div class="hero-tools" title="عدّة الصنايعي: مونيط ومطرقة">
-      <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="13" cy="13" r="6.5" fill="#fde68a" stroke="#fef3c7" stroke-width="1.8"/>
-        <path d="M9.5 9.5L16.5 16.5M16.5 9.5L9.5 16.5" stroke="#78350f" stroke-width="1.5" stroke-linecap="round"/>
-        <path d="M18 20L29 30" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round"/>
-        <path d="M15.5 16.5L24 9L28.5 13.5L20 21Z" fill="#fff" stroke="#fde68a" stroke-width="1.5" stroke-linejoin="round"/>
-      </svg>
-      <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M9 27L20 16" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round"/>
-        <path d="M17 12L25 6L29 10L21 16Z" fill="#fff" stroke="#fde68a" stroke-width="1.5" stroke-linejoin="round"/>
-        <circle cx="26" cy="25" r="5.5" fill="#fde68a" stroke="#fef3c7" stroke-width="1.8"/>
-        <path d="M23.2 22.2L28.8 27.8M28.8 22.2L23.2 27.8" stroke="#78350f" stroke-width="1.4" stroke-linecap="round"/>
-      </svg>
-    </div>
-  </div>
+<h1>🔧 صنايعي المغربي 🇲🇦</h1>
+<p>كتقلب على صنايعي في مدينتك؟ هذا هو المكان المناسب ليك!</p>
 </header>
 
-<main class="wrap">
-  <div class="workshop-banner">
-    <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0">
-      <circle cx="11" cy="18" r="6.5" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
-      <path d="M8 15L14 21M14 15L8 21" stroke="#92400e" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M19 24L30 13" stroke="#78350f" stroke-width="3.2" stroke-linecap="round"/>
-      <path d="M23 9L30 7L32 14L27 16Z" fill="#0b6e4f" stroke="#06422f" stroke-width="1.8" stroke-linejoin="round"/>
-    </svg>
-    <p>مرحبا بك في دليل الصنايعية. يسجل الحرفي ويظهر فوراً مع رقم هاتفه وصوره، ويبدأ بتقييم 0 نجمة حتى يقيّمه الزبناء بعد الخدمة.</p>
-  </div>
+<main>
+<section id="welcome" class="box">
+<h2 style="text-align:center">مرحبا بك</h2>
+<p style="text-align:center">اختار كيفاش بغيتي تدخل للتطبيق</p>
+<button style="width:100%;margin:5px 0" onclick="show('customer')">👨 أنا زبون، كنقلب على صنايعي</button>
+<button style="width:100%;margin:5px 0" onclick="show('worker')">🧰 أنا صنايعي، بغيت نسجل</button>
+</section>
 
-  <div class="search">
-    <input id="search" placeholder="قلب على حرفي أو مدينة..." oninput="render()">
-    <button onclick="goSection('join')">
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M14.5 6.5l3 3L8 19H5v-3L14.5 6.5z"/>
-        <circle cx="18.5" cy="18.5" r="2.5"/>
-      </svg>
-      سجّل كصنايعي
-    </button>
-    <button class="secondary" onclick="goSection('clientJoin')">سجّل كزبون</button>
-  </div>
+<section id="customer" class="box hidden">
+<h2>البحث عن صنايعي</h2>
+<input id="citySearch" placeholder="دخل المدينة مثلا مكناس">
+<select id="tradeSearch">
+<option value="">جميع الحرف</option>
+<option>سباك</option><option>كهربائي</option>
+<option>نجار</option><option>صباغ</option>
+<option>بناء</option><option>ميكانيكي</option>
+<option>حداد</option><option>مصلح أجهزة</option>
+</select>
+<button onclick="searchWorkers()">بحث عن الصنايعية</button>
+<div id="results"></div>
+<button class="secondary" onclick="home()">رجوع</button>
+</section>
 
-  <div class="filters" id="filters">
-    <button class="secondary active-cat" data-cat="الكل" onclick="setCat('الكل')">الكل</button>
-    <button class="secondary" data-cat="سباك" onclick="setCat('سباك')">سباك</button>
-    <button class="secondary" data-cat="كهربائي" onclick="setCat('كهربائي')">كهربائي</button>
-    <button class="secondary" data-cat="نجار" onclick="setCat('نجار')">نجار</button>
-    <button class="secondary" data-cat="صباغ" onclick="setCat('صباغ')">صباغ</button>
-    <button class="secondary" data-cat="بناء" onclick="setCat('بناء')">بناء</button>
-    <button class="secondary" data-cat="ميكانيكي" onclick="setCat('ميكانيكي')">ميكانيكي</button>
-  </div>
+<section id="worker" class="box hidden">
+<h2>دخول الصنايعي</h2>
+<div id="workerLogin">
+<input id="loginEmail" type="email" placeholder="البريد الإلكتروني">
+<input id="loginPass" type="password" placeholder="كلمة المرور">
+<button onclick="login()">دخول</button>
+<p>ما عندكش حساب؟</p>
+<button class="secondary" onclick="show('register')">تسجيل حساب جديد</button>
+</div>
+<button class="secondary" onclick="home()">رجوع</button>
+</section>
 
-  <div class="section-title">
-    <h2>
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-        <circle cx="7" cy="12" r="4.2" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
-        <path d="M12.5 16.5L20 9" stroke="#78350f" stroke-width="2.4" stroke-linecap="round"/>
-        <path d="M16.5 6.5L21 5L22 9.5L18.5 11Z" fill="#0b6e4f"/>
-      </svg>
-      الحرفيون المسجلون
-    </h2>
-    <span class="small" id="count"></span>
-  </div>
-  <div class="grid" id="cards"></div>
+<section id="register" class="box hidden">
+<h2>تسجيل حساب جديد</h2>
+<input id="name" placeholder="الاسم الكامل">
+<input id="email" type="email" placeholder="البريد الإلكتروني">
+<input id="password" type="password" placeholder="كلمة المرور">
+<select id="role">
+<option value="worker">صنايعي</option>
+<option value="customer">زبون</option>
+</select>
+<input id="city" placeholder="المدينة">
+<select id="trade">
+<option value="">اختار الحرفة</option>
+<option>سباك</option><option>كهربائي</option>
+<option>نجار</option><option>صباغ</option>
+<option>بناء</option><option>ميكانيكي</option>
+<option>حداد</option><option>مصلح أجهزة</option>
+<option>أخرى</option>
+</select>
+<input id="phone" placeholder="رقم الهاتف">
+<textarea id="description" placeholder="وصف الخدمات ديالك"></textarea>
+<label>الصورة الشخصية</label>
+<input id="avatar" type="file" accept="image/*">
+<label>صور أعمالك (حتى 3 صور)</label>
+<input id="photos" type="file" accept="image/*" multiple>
+<button style="width:100%" onclick="register()">تأكيد التسجيل</button>
+<button class="secondary" onclick="home()">رجوع</button>
+</section>
 
-  <section class="panel" id="join">
-    <div class="section-title">
-      <h2>
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-          <path d="M5 19L14 10" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M12 7L17 4L20 7L15 12Z" fill="#0b6e4f"/>
-          <circle cx="17.5" cy="17.5" r="3.5" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
-        </svg>
-        التسجيل كصنايعي
-      </h2>
-      <span class="tag">إضافة فورية · 0 نجمة</span>
-    </div>
-    <form id="joinForm" class="formgrid">
-      <input required id="name" placeholder="الاسم الكامل">
-      <select required id="trade">
-        <option value="">اختار الحرفة</option>
-        <option>سباك</option>
-        <option>كهربائي</option>
-        <option>نجار</option>
-        <option>صباغ</option>
-        <option>بناء</option>
-        <option>ميكانيكي</option>
-        <option>حداد</option>
-        <option>مصلح أجهزة</option>
-        <option>أخرى</option>
-      </select>
-      <input required id="city" placeholder="المدينة">
-      <input required id="phone" inputmode="tel" placeholder="رقم الهاتف">
+<section id="dashboard" class="box hidden">
+<h2>الحساب ديالي</h2>
+<div id="myInfo"></div>
+<button class="secondary" onclick="logout()">خروج</button>
+</section>
 
-      <div class="file-box">
-        <label for="avatarInput">الصورة الشخصية للحرفي (اختياري)</label>
-        <input type="file" id="avatarInput" accept="image/*" onchange="handleAvatarPreview(this)">
-        <div class="preview-strip" id="avatarPreview"></div>
-      </div>
+<section class="box">
+<h2>⭐ صنايعي مميز</h2>
+<div class="card">
+<h3>Hicham Plombier Meknès</h3>
+<p>🔧 سباك محترف - مكناس</p>
+<div class="stars">★★★★☆ 4/5</div>
+<p>📞 0614494720</p>
+<div class="actions">
+<button onclick="location.href='tel:0614494720'">اتصال</button>
+<button onclick="window.open('https://wa.me/212614494720')">واتساب</button>
+</div>
+<small>التقييم 4/5 تجريبي، وليس تقييماً موثقاً من زبناء حقيقيين.</small>
+</div>
+</section>
 
-      <div class="file-box">
-        <label for="worksInput">صور من أعمالك السابقة (حتى 3 صور)</label>
-        <input type="file" id="worksInput" accept="image/*" multiple onchange="handleWorksPreview(this)">
-        <div class="preview-strip" id="worksPreview"></div>
-      </div>
-
-      <textarea class="full" id="desc" rows="2" placeholder="وصف مختصر للخدمات (اختياري)"></textarea>
-      <button class="full" type="submit">إرسال وإظهار حسابي مباشرة</button>
-      <div class="small full">يدخل حسابك مباشرة بجانب الحرفيين ويبدأ بـ 0 نجمة حتى يقيّمه الزبناء، ويمكن لأي حرفي إضافة صور عمله أو صورته الشخصية.</div>
-    </form>
-  </section>
-
-  <section class="panel" id="clientJoin">
-    <div class="section-title"><h2>التسجيل كزبون</h2><span class="tag">طلب خدمة</span></div>
-    <form id="clientForm" class="formgrid">
-      <input required id="clientName" placeholder="الاسم الكامل للزبون">
-      <select required id="clientTrade">
-        <option value="">الحرفة المطلوبة</option>
-        <option>سباك</option>
-        <option>كهربائي</option>
-        <option>نجار</option>
-        <option>صباغ</option>
-        <option>بناء</option>
-        <option>ميكانيكي</option>
-        <option>حداد</option>
-        <option>مصلح أجهزة</option>
-        <option>أخرى</option>
-      </select>
-      <input required id="clientCity" placeholder="المدينة">
-      <input required id="clientPhone" inputmode="tel" placeholder="رقم الهاتف">
-      <textarea class="full" id="clientDesc" rows="2" placeholder="شنو الخدمة اللي محتاج؟ (اختياري)"></textarea>
-      <button class="full secondary" type="submit">تأكيد التسجيل كزبون</button>
-      <div class="small full">تم تسجيل بياناتك كزبون وسيتم التواصل معك عند توفر الحرفي المناسب.</div>
-    </form>
-  </section>
-
-  <div class="contact">
-    <b>للتواصل مع إدارة التطبيق</b>
-    <strong>0614494720</strong>
-    <button onclick="copyContact()" class="secondary">نسخ رقم التواصل</button>
-    <button onclick="openWhatsApp()">تواصل عبر واتساب</button>
-  </div>
-
-  <section class="panel">
-    <div class="admin-head">
-      <div>
-        <h2 style="margin:0">إدارة التطبيق</h2>
-        <div class="small">الدخول مخصص لصاحب التطبيق</div>
-      </div>
-      <button class="secondary" onclick="adminEntry()">دخول الإدارة</button>
-    </div>
-    <div id="adminPanel" class="hidden">
-      <hr style="border:0;border-top:1px solid var(--line);margin:15px 0">
-      <div class="admin-head"><b>طلبات التسجيل والتحكم في الاشتراكات</b><button class="danger" onclick="logout()">خروج</button></div>
-      <div class="small" style="margin:8px 0">يبدأ حساب الحرفي مباشرة بفترة تجريبية 30 يوماً وبـ 0 نجمة. بعد انتهائها يظهر باللون الأحمر ولا يعود نشطاً حتى تجدّد له الإدارة 12 شهراً.</div>
-      <div id="adminList"></div>
-
-      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
-      <div class="admin-head"><b>الزبناء المسجلون (<span id="clientCount">0</span>)</b><button class="secondary" onclick="clearClients()">مسح لائحة الزبناء</button></div>
-      <div id="adminClients"></div>
-    </div>
-  </section>
-
-  <div class="footer">صنايعي المغربي © <span id="year"></span></div>
+<div class="box" style="text-align:center">
+<h3>التواصل مع الإدارة</h3>
+<strong dir="ltr">0614494720</strong>
+<p><button onclick="window.open('https://wa.me/212614494720')">تواصل عبر واتساب</button></p>
+</div>
+<p style="text-align:center">صنايعي المغربي © 2026</p>
 </main>
 
-<div id="loginModal" class="modal hidden">
-  <div class="modalbox">
-    <h2>دخول الإدارة</h2>
-    <p class="small">أدخل رمز الإدارة</p>
-    <input id="pin" type="password" inputmode="numeric" placeholder="رمز الإدارة">
-    <div class="actions"><button onclick="login()">دخول</button><button class="secondary" onclick="closeLogin()">إلغاء</button></div>
-    <p class="small" id="loginError"></p>
-  </div>
-</div>
-
-
-<div id="ratingModal" class="modal hidden" onclick="closeRatingModal()">
-  <div class="modalbox" onclick="event.stopPropagation()">
-    <h2>تأكيد تقييم الحرفي</h2>
-    <p class="small" id="ratingCraftTitle"></p>
-    <div style="margin:10px 0">
-      <div class="small" style="margin-bottom:4px;font-weight:700;color:#18352d">عدد النجوم المختارة:</div>
-      <div id="modalStarsPick" class="stars-box"></div>
-    </div>
-    <textarea id="reviewComment" rows="2" placeholder="تعليق قصير من الزبون (اختياري)..."></textarea>
-    <div class="actions">
-      <button onclick="confirmRating()">تأكيد التقييم</button>
-      <button class="secondary" onclick="closeRatingModal()">إلغاء</button>
-    </div>
-  </div>
-</div>
-
-<div id="lightboxModal" class="modal hidden" onclick="closeLightbox()">
-  <img id="lightboxImg" class="lightbox-img" alt="معاينة الصورة" onclick="event.stopPropagation()">
-</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
 
 <script>
-/* نموذج أولي محلي: البيانات محفوظة في نفس الجهاز/المتصفح فقط. لا تعتمد عليه كحماية إنتاجية أو قاعدة بيانات مشتركة. */
-const ADMIN_PIN='30303030'; // رمز تجريبي فقط؛ يجب استبداله بتسجيل دخول آمن من الخادم قبل النشر الحقيقي.
-const KEY='sanaii_maghrebi_v3';
-const CLIENT_KEY='sanaii_clients_v1';
-let activeCat='الكل',isAdmin=false;
-let draftAvatar='';
-let draftWorks=[];
+// عوض هاد المعلومات بإعدادات Firebase ديالك
+const firebaseConfig = {
+apiKey:"ضع_API_KEY_هنا",
+authDomain:"ضع_AUTH_DOMAIN_هنا",
+projectId:"ضع_PROJECT_ID_هنا",
+storageBucket:"ضع_STORAGE_BUCKET_هنا",
+messagingSenderId:"ضع_SENDER_ID_هنا",
+appId:"ضع_APP_ID_هنا"
+};
 
-/* حرفي افتراضي واحد للتجربة الأولية */
-function defaultCrafts(){
-  const now=Date.now();
-  const yearMs=365*24*60*60*1000;
-  return [
-    {
-      id:1001,
-      name:'Plombi',
-      trade:'سباك',
-      city:'مكناس',
-      phone:'0614494720',
-      desc:'إصلاح تسربات المياه والغاز، السخانات، والصرف الصحي بمكناس.',
-      avatar:'',
-      works:[],
-      rating:4,
-      reviewsCount:1,
-      reviews:[{stars:4,comment:'خدمة متقنة وسريعة',at:Date.now()}],
-      approved:true,
-      createdAt:now-7*24*60*60*1000,
-      expiresAt:now+yearMs
-    }
-  ];
+let auth,db,storage;
+let ready=false;
+
+try{
+firebase.initializeApp(firebaseConfig);
+auth=firebase.auth();
+db=firebase.firestore();
+storage=firebase.storage();
+ready=true;
+}catch(e){
+console.error(e);
 }
 
-function load(){
-  try{
-    const raw=localStorage.getItem(KEY);
-    if(raw===null){
-      const seed=defaultCrafts();
-      localStorage.setItem(KEY,JSON.stringify(seed));
-      return seed;
-    }
-    const parsed=JSON.parse(raw);
-    return Array.isArray(parsed)?parsed:[];
-  }catch(e){
-    return [];
-  }
+function show(id){
+document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
 }
-function save(a){
-  try{
-    localStorage.setItem(KEY,JSON.stringify(a));
-    return true;
-  }catch(e){
-    alert('حجم الصور كبير على التخزين المحلي للمتصفح؛ جرّب صوراً أصغر حجماً.');
-    return false;
-  }
-}
-function loadClients(){try{return JSON.parse(localStorage.getItem(CLIENT_KEY))||[]}catch(e){return []}}
-function saveClients(a){localStorage.setItem(CLIENT_KEY,JSON.stringify(a))}
+function home(){show('welcome')}
 
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function active(p){return p.approved&&p.expiresAt>Date.now()}
-function goSection(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'})}
-
-function readCompressedImage(file,maxSize,quality){
-  return new Promise((resolve,reject)=>{
-    const reader=new FileReader();
-    reader.onload=ev=>{
-      const img=new Image();
-      img.onload=()=>{
-        let w=img.width,h=img.height;
-        if(w>maxSize||h>maxSize){
-          if(w>h){h=Math.round(h*(maxSize/w));w=maxSize;}
-          else{w=Math.round(w*(maxSize/h));h=maxSize;}
-        }
-        const canvas=document.createElement('canvas');
-        canvas.width=w;
-        canvas.height=h;
-        const ctx=canvas.getContext('2d');
-        ctx.drawImage(img,0,0,w,h);
-        resolve(canvas.toDataURL('image/jpeg',quality));
-      };
-      img.onerror=reject;
-      img.src=ev.target.result;
-    };
-    reader.onerror=reject;
-    reader.readAsDataURL(file);
-  });
+async function uploadFile(file,path){
+if(!file)return "";
+const ref=storage.ref(path);
+await ref.put(file);
+return await ref.getDownloadURL();
 }
 
-async function handleAvatarPreview(input){
-  draftAvatar='';
-  const box=document.getElementById('avatarPreview');
-  box.innerHTML='';
-  const file=input.files?.[0];
-  if(!file)return;
-  try{
-    draftAvatar=await readCompressedImage(file,220,0.75);
-    box.innerHTML=`<img src="${draftAvatar}" alt="معاينة الصورة الشخصية">`;
-  }catch(e){
-    alert('تعذر قراءة الصورة الشخصية.');
-  }
+async function register(){
+if(!ready)return alert('خاصك تكمل إعدادات Firebase أولا');
+try{
+const role=document.getElementById('role').value;
+const credential=await auth.createUserWithEmailAndPassword(
+email.value.trim(),password.value
+);
+const uid=credential.user.uid;
+let avatarURL="";
+let photosURL=[];
+
+if(avatar.files[0]){
+avatarURL=await uploadFile(avatar.files[0],"profiles/"+uid+"/avatar");
+}
+for(const f of Array.from(photos.files).slice(0,3)){
+photosURL.push(await uploadFile(f,"profiles/"+uid+"/works/"+Date.now()+f.name));
+}
+await db.collection('users').doc(uid).set({
+uid,name:name.value.trim(),email:email.value.trim(),
+role,city:city.value.trim(),
+trade:role==='worker'?trade.value:'',
+phone:phone.value.trim(),
+description:description.value.trim(),
+avatar:avatarURL,photos:photosURL,
+rating:0,reviewsCount:0,
+createdAt:firebase.firestore.FieldValue.serverTimestamp()
+});
+alert('مرحبا بك! تم إنشاء الحساب بنجاح');
+show('dashboard');
+}catch(e){alert('خطأ: '+e.message)}
 }
 
-async function handleWorksPreview(input){
-  draftWorks=[];
-  const box=document.getElementById('worksPreview');
-  box.innerHTML='';
-  const files=Array.from(input.files||[]).slice(0,3);
-  if(!files.length)return;
-  try{
-    for(const f of files){
-      const compressed=await readCompressedImage(f,640,0.72);
-      draftWorks.push(compressed);
-    }
-    box.innerHTML=draftWorks.map(src=>`<img src="${src}" alt="معاينة صورة عمل">`).join('');
-  }catch(e){
-    alert('تعذر قراءة صور الأعمال.');
-  }
+async function login(){
+if(!ready)return alert('خاصك تكمل إعدادات Firebase أولا');
+try{
+await auth.signInWithEmailAndPassword(loginEmail.value,loginPass.value);
+}catch(e){alert('معلومات الدخول غير صحيحة: '+e.message)}
 }
 
-function openLightbox(src){
-  document.getElementById('lightboxImg').src=src;
-  document.getElementById('lightboxModal').classList.remove('hidden');
+auth&&auth.onAuthStateChanged(async user=>{
+if(!user)return;
+const doc=await db.collection('users').doc(user.uid).get();
+if(!doc.exists)return;
+const p=doc.data();
+if(p.role==='worker'){
+show('dashboard');
+document.getElementById('myInfo').innerHTML=
+'<h3>'+safe(p.name)+'</h3><p>'+safe(p.trade)+'</p><p>'+safe(p.city)+'</p><p>'+safe(p.phone)+'</p><p>⭐ '+(p.rating||0)+'/5</p>';
+}else{
+show('customer');
 }
-function closeLightbox(){
-  document.getElementById('lightboxModal').classList.add('hidden');
-  document.getElementById('lightboxImg').src='';
-}
-
-function cardToolBadge(){
-  return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="vertical-align:middle">
-    <circle cx="7" cy="12" r="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
-    <path d="M12 16L19.5 8.5" stroke="#78350f" stroke-width="2.2" stroke-linecap="round"/>
-    <path d="M16 6L20.5 4.5L22 9L18 10.5Z" fill="#0b6e4f"/>
-  </svg>`;
-}
-
-function renderAvatar(p){
-  if(p.avatar){
-    return `<img class="avatar-img" src="${p.avatar}" alt="${esc(p.name)}" onclick="openLightbox('${p.avatar}')" style="cursor:pointer">`;
-  }
-  const initial=esc((p.name||'ص').trim().charAt(0)||'ص');
-  return `<div class="avatar-fallback" aria-hidden="true">${initial}</div>`;
-}
-
-function renderWorks(works){
-  if(!Array.isArray(works)||!works.length)return '';
-  return `<div class="work-gallery">${works.map((src,i)=>`<img class="work-thumb" src="${src}" alt="صورة عمل ${i+1}" onclick="openLightbox('${src}')">`).join('')}</div>`;
-}
-
-let pendingRateCraftId=null;
-let pendingRateStars=0;
-
-function renderReviews(reviews){
-  if(!Array.isArray(reviews)||!reviews.length)return '';
-  const latest=reviews.slice(-2).reverse();
-  return `<div class="reviews-list">${latest.map(r=>`<div class="review-item"><b>${'★'.repeat(r.stars)}</b> ${r.comment?`— ${esc(r.comment)}`:'— تقييم زبون'}</div>`).join('')}</div>`;
-}
-
-function renderStars(id,rating,count){
-  const score=Math.max(0,Math.min(5,Math.round(Number(rating)??0)));
-  const total=Number(count)??0;
-  let btns='';
-  for(let i=1;i<=5;i++){
-    btns+=`<button type="button" class="star-btn ${i<=score?'filled':''}" title="تقييم ${i} نجوم" onclick="openRatingModal(${id},${i})">★</button>`;
-  }
-  return `<div class="rating-row">
-    <div class="stars-box" aria-label="تقييم ${score} من 5 نجوم">${btns}</div>
-    <span class="rate-text">${score}/5 (${total} تقييم)</span>
-  </div>`;
-}
-
-function renderModalStars(){
-  let btns='';
-  for(let i=1;i<=5;i++){
-    btns+=`<button type="button" class="star-btn ${i<=pendingRateStars?'filled':''}" style="font-size:24px" onclick="selectModalStars(${i})">★</button>`;
-  }
-  document.getElementById('modalStarsPick').innerHTML=btns;
-}
-
-function selectModalStars(s){
-  pendingRateStars=s;
-  renderModalStars();
-}
-
-function openRatingModal(id,stars){
-  const craft=load().find(x=>x.id===id);
-  if(!craft)return;
-  pendingRateCraftId=id;
-  pendingRateStars=stars;
-  document.getElementById('ratingCraftTitle').textContent=`الحرفي: ${craft.name} (${craft.trade} — ${craft.city})`;
-  document.getElementById('reviewComment').value='';
-  renderModalStars();
-  document.getElementById('ratingModal').classList.remove('hidden');
-}
-
-function closeRatingModal(){
-  document.getElementById('ratingModal').classList.add('hidden');
-  pendingRateCraftId=null;
-  pendingRateStars=0;
-}
-
-function confirmRating(){
-  if(!pendingRateCraftId||pendingRateStars<1)return;
-  let a=load();
-  const idx=a.findIndex(x=>x.id===pendingRateCraftId);
-  if(idx<0)return;
-  const comment=document.getElementById('reviewComment').value.trim();
-  const currentAvg=Number(a[idx].rating)||0;
-  const currentCount=Number(a[idx].reviewsCount)||0;
-  const nextCount=currentCount+1;
-  const nextAvg=Math.round(((currentAvg*currentCount)+pendingRateStars)/nextCount);
-  const reviews=Array.isArray(a[idx].reviews)?a[idx].reviews:[];
-  reviews.push({stars:pendingRateStars,comment,at:Date.now()});
-  a[idx].rating=nextAvg;
-  a[idx].reviewsCount=nextCount;
-  a[idx].reviews=reviews;
-  if(save(a)){
-    const chosen=pendingRateStars;
-    closeRatingModal();
-    render();
-    alert('تم تأكيد تقييمك ('+chosen+' نجوم) للحرفي.');
-  }
-}
-
-function addWorkPhotoToCard(id,input){
-  const file=input.files?.[0];
-  if(!file)return;
-  readCompressedImage(file,640,0.72).then(src=>{
-    let a=load();
-    const idx=a.findIndex(x=>x.id===id);
-    if(idx<0)return;
-    const works=Array.isArray(a[idx].works)?a[idx].works:[];
-    if(works.length>=6)works.shift();
-    works.push(src);
-    a[idx].works=works;
-    save(a);
-    render();
-  }).catch(()=>alert('تعذر إضافة صورة العمل.'));
-}
-
-function render(){
-  let q=document.getElementById('search').value.trim().toLowerCase(),all=load();
-  let list=all.filter(p=>active(p)&&(activeCat==='الكل'||p.trade===activeCat)&&(!q||[p.name,p.trade,p.city,p.phone,p.desc].join(' ').toLowerCase().includes(q)));
-  document.getElementById('count').textContent=list.length+' حرفي';
-  document.getElementById('cards').innerHTML=list.length?list.map(p=>`<article class="card">
-    <div class="card-head">
-      ${renderAvatar(p)}
-      <div>
-        <h3>${esc(p.name)}</h3>
-        <span class="tag">${cardToolBadge()} ${esc(p.trade)}</span>
-      </div>
-    </div>
-    <div class="muted">📍 ${esc(p.city)}</div>
-    <div class="phone-line">📞 <span class="phone-num">${esc(p.phone)}</span></div>
-    <p class="muted">${esc(p.desc||'يقدم خدماته في مجال '+p.trade)}</p>
-    ${renderWorks(p.works)}
-    <div style="margin-top:6px">
-      <label class="small" style="cursor:pointer;color:#085c42;font-weight:700">+ إضافة صورة عمل
-        <input type="file" accept="image/*" style="display:none" onchange="addWorkPhotoToCard(${p.id},this)">
-      </label>
-    </div>
-    ${renderStars(p.id,p.rating,p.reviewsCount)}
-    ${renderReviews(p.reviews)}
-    <div class="status green">● اشتراك نشط</div>
-    <div class="actions">
-      <button onclick="callPhone('${esc(p.phone)}')">اتصال</button>
-      <button class="secondary" onclick="wa('${esc(p.phone)}')">واتساب</button>
-    </div>
-  </article>`).join(''):'<div class="empty">لا توجد نتائج حالياً. جرّب حرفة أو مدينة أخرى.</div>';
-  if(isAdmin)renderAdmin();
-}
-
-function setCat(c){
-  activeCat=c;
-  document.querySelectorAll('#filters button').forEach(b=>{
-    b.classList.toggle('active-cat',b.dataset.cat===c);
-  });
-  render();
-}
-
-document.getElementById('joinForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  let a=load();
-  const now=Date.now();
-  const trial30Days=30*24*60*60*1000;
-  const newItem={
-    id:now,
-    name:name.value.trim(),
-    trade:trade.value,
-    city:city.value.trim(),
-    phone:phone.value.trim(),
-    desc:desc.value.trim(),
-    avatar:draftAvatar,
-    works:[...draftWorks],
-    rating:0,
-    reviewsCount:0,
-    reviews:[],
-    approved:true,
-    createdAt:now,
-    expiresAt:now+trial30Days
-  };
-  a.push(newItem);
-  if(!save(a)){
-    a.pop();
-    return;
-  }
-  draftAvatar='';
-  draftWorks=[];
-  document.getElementById('avatarPreview').innerHTML='';
-  document.getElementById('worksPreview').innerHTML='';
-  e.target.reset();
-  alert('تم تسجيلك وإضافتك مباشرة إلى الدليل بتقييم 0 نجمة في انتظار تقييم الزبناء.');
-  render();
 });
 
-document.getElementById('clientForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  let c=loadClients();
-  c.push({id:Date.now(),name:clientName.value.trim(),trade:clientTrade.value,city:clientCity.value.trim(),phone:clientPhone.value.trim(),desc:clientDesc.value.trim(),createdAt:Date.now()});
-  saveClients(c);e.target.reset();alert('تم تسجيلك كزبون بنجاح.');if(isAdmin)renderClients();
-});
-
-function adminEntry(){if(isAdmin){document.getElementById('adminPanel').classList.remove('hidden');renderAdmin();return}document.getElementById('loginModal').classList.remove('hidden');document.getElementById('pin').value='';document.getElementById('loginError').textContent=''}
-function closeLogin(){document.getElementById('loginModal').classList.add('hidden')}
-function login(){if(document.getElementById('pin').value===ADMIN_PIN){isAdmin=true;closeLogin();document.getElementById('adminPanel').classList.remove('hidden');renderAdmin()}else document.getElementById('loginError').textContent='رمز غير صحيح'}
-function logout(){isAdmin=false;document.getElementById('adminPanel').classList.add('hidden')}
-
-function renderAdmin(){
-  if(!isAdmin)return;
-  let a=load();
-  document.getElementById('adminList').innerHTML=a.length?a.map(p=>{
-    let st=!p.approved?'في انتظار الموافقة':active(p)?'نشط':'منتهي';
-    let cls=active(p)?'green':(!p.approved?'':'red');
-    let end=p.expiresAt?new Date(p.expiresAt).toLocaleDateString('ar-MA'):'—';
-    let r=Math.round(Number(p.rating)??0);
-    return `<div class="card" style="margin-top:10px"><div class="admin-head"><b>${esc(p.name)} — ${esc(p.trade)}</b><span class="status ${cls}">${st}</span></div><div class="muted">${esc(p.city)} · <span class="phone-num">${esc(p.phone)}</span> · ⭐ ${r}/5</div><div class="small">نهاية الاشتراك: ${end}</div><div class="actions">${!p.approved?`<button onclick="approve(${p.id})">موافقة وبدء 30 يوم</button>`:''}<button class="gold" onclick="renew(${p.id})">تجديد 12 شهر</button><button class="danger" onclick="removeCraft(${p.id})">حذف</button></div></div>`;
-  }).join(''):'<div class="empty">لا توجد طلبات أو حرفيون مسجلون.</div>';
-  renderClients();
+function safe(s){
+return String(s||'').replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
 }
 
-function renderClients(){
-  if(!isAdmin)return;
-  let c=loadClients();
-  document.getElementById('clientCount').textContent=c.length;
-  document.getElementById('adminClients').innerHTML=c.length?c.map(item=>`<div class="card" style="margin-top:10px"><div class="admin-head"><b>${esc(item.name)} — ${esc(item.trade)}</b><span class="tag">زبون</span></div><div class="muted">📍 ${esc(item.city)} · 📞 <span class="phone-num">${esc(item.phone)}</span></div><div class="small">${esc(item.desc||'بدون وصف إضافي')}</div><div class="actions"><button onclick="callPhone('${esc(item.phone)}')">اتصال</button><button class="secondary" onclick="wa('${esc(item.phone)}')">واتساب</button><button class="danger" onclick="removeClient(${item.id})">حذف</button></div></div>`).join(''):'<div class="empty">لا يوجد زبناء مسجلون حالياً.</div>';
+async function searchWorkers(){
+if(!ready)return alert('خاصك تكمل إعدادات Firebase أولا');
+const city=citySearch.value.trim();
+const trade=tradeSearch.value;
+try{
+let query=db.collection('users').where('role','==','worker');
+if(city)query=query.where('city','==',city);
+if(trade)query=query.where('trade','==',trade);
+const snap=await query.get();
+const results=document.getElementById('results');
+if(snap.empty){results.innerHTML='<p>ما لقيناش صنايعي بهاد المواصفات.</p>';return}
+results.innerHTML=snap.docs.map(doc=>{
+const p=doc.data();
+return `<div class="card">
+${p.avatar?`<img class="work" src="${p.avatar}">`:''}
+<h3>${safe(p.name)}</h3>
+<p>🔧 ${safe(p.trade)} | 📍 ${safe(p.city)}</p>
+<p>${safe(p.description)}</p>
+<p>📞 ${safe(p.phone)}</p>
+<div class="stars">⭐ ${p.rating||0}/5 (${p.reviewsCount||0})</div>
+${(p.photos||[]).map(src=>`<img class="work" src="${src}">`).join('')}
+<div class="actions">
+<button onclick="location.href='tel:${safe(p.phone)}'">اتصال</button>
+<button onclick="window.open('https://wa.me/${safe(p.phone.replace(/^0/,'212'))}')">واتساب</button>
+</div></div>`;
+}).join('');
+}catch(e){alert('وقع خطأ في البحث: '+e.message)}
 }
 
-function removeClient(id){if(!confirm('هل تريد حذف هذا الزبون؟'))return;saveClients(loadClients().filter(x=>x.id!==id));renderClients()}
-function clearClients(){if(!confirm('مسح جميع بيانات الزبناء المسجلين؟'))return;saveClients([]);renderClients()}
-
-function update(id,fn){let a=load(),i=a.findIndex(x=>x.id===id);if(i<0)return;fn(a[i]);save(a);render()}
-function approve(id){update(id,p=>{p.approved=true;p.expiresAt=Date.now()+30*24*60*60*1000});alert('تمت الموافقة. بدأت مدة التجربة 30 يوماً.')}
-function renew(id){if(!confirm('تأكيد تجديد الاشتراك لمدة 12 شهراً؟'))return;update(id,p=>{let base=new Date(Math.max(Date.now(),p.expiresAt||0));base.setMonth(base.getMonth()+12);p.approved=true;p.expiresAt=base.getTime()});alert('تم التجديد لمدة 12 شهراً.')}
-function removeCraft(id){if(!confirm('هل تريد حذف هذا الحرفي؟'))return;save(load().filter(p=>p.id!==id));render()}
-function callPhone(n){location.href='tel:'+n}
-function wa(n){let num=n.replace(/\D/g,'');if(num.startsWith('0'))num='212'+num.slice(1);window.open('https://wa.me/'+num,'_blank')}
-function copyContact(){navigator.clipboard?.writeText('0614494720').then(()=>alert('تم نسخ الرقم')).catch(()=>alert('رقم التواصل: 0614494720'))}
-function openWhatsApp(){window.open('https://wa.me/212614494720','_blank')}
-
-document.getElementById('year').textContent=new Date().getFullYear();render();
+async function logout(){
+await auth.signOut();
+home();
+}
 </script>
 </body>
 </html>
